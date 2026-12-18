@@ -61,16 +61,16 @@ body {
 }
 
 /* =========================================================
-   ANNOUNCEMENT & MAINTENANCE BANNERS
+   SYSTEM BANNERS
    ========================================================= */
 .announcement-bar {
   background: linear-gradient(90deg, rgba(0, 212, 154, 0.14), rgba(0, 217, 245, 0.14));
   border: 1px solid var(--border-subtle);
   color: var(--neon-cyan);
-  padding: 0.6rem 1rem;
+  padding: 0.65rem 1rem;
   border-radius: 12px;
   text-align: center;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   font-weight: 700;
   margin-bottom: 1rem;
 }
@@ -95,7 +95,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 0.95rem 1.4rem;
-  background: rgba(16, 27, 45, 0.85);
+  background: rgba(16, 27, 45, 0.86);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-subtle);
@@ -127,9 +127,9 @@ body {
 }
 
 .brand-meta h1 {
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   font-weight: 800;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.4px;
   color: var(--text-primary);
 }
 
@@ -182,7 +182,7 @@ body {
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
-  width: 285px;
+  width: 290px;
   background: rgba(11, 20, 37, 0.97);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -192,7 +192,7 @@ body {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 25px rgba(0, 217, 245, 0.1);
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.38rem;
   animation: slideDownMenu 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 200;
 }
@@ -204,12 +204,12 @@ body {
 
 .menu-item-btn {
   width: 100%;
-  padding: 0.7rem 0.9rem;
+  padding: 0.68rem 0.9rem;
   border-radius: 10px;
   background: transparent;
   border: 1px solid transparent;
   color: var(--text-primary);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -257,7 +257,7 @@ body {
   border: 1px solid var(--border-subtle);
   border-radius: 20px;
   padding: 2.75rem 2rem;
-  margin-bottom: 1.8rem;
+  margin-bottom: 1.75rem;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -277,18 +277,18 @@ body {
   background: rgba(0, 212, 154, 0.08);
   border: 1px solid rgba(0, 212, 154, 0.3);
   color: var(--emerald);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 800;
   letter-spacing: 0.5px;
   margin-bottom: 1rem;
 }
 
 .hero-main-title {
-  font-size: 2.6rem;
+  font-size: 2.55rem;
   font-weight: 800;
   line-height: 1.22;
   letter-spacing: -0.75px;
-  max-width: 840px;
+  max-width: 860px;
   margin: 0 auto;
 }
 
@@ -300,11 +300,11 @@ body {
 }
 
 .hero-subtext {
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   color: var(--text-secondary);
   line-height: 1.65;
   margin-top: 0.9rem;
-  max-width: 660px;
+  max-width: 680px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -313,7 +313,7 @@ body {
   background: linear-gradient(135deg, var(--emerald), var(--neon-cyan));
   color: #020B16;
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   padding: 0.85rem 1.8rem;
   border-radius: 999px;
   border: none;
@@ -335,7 +335,7 @@ body {
   color: var(--neon-cyan);
   border: 1px solid rgba(0, 217, 245, 0.38);
   font-weight: 800;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   padding: 0.85rem 1.6rem;
   border-radius: 999px;
   cursor: pointer;
@@ -352,7 +352,7 @@ body {
 }
 
 /* =========================================================
-   DUAL WALLET & PNL CARDS
+   WALLETS & PORTFOLIO PNL
    ========================================================= */
 .wallet-card-grid {
   display: grid;
@@ -370,15 +370,15 @@ body {
 
 .card-micro-label {
   display: block;
-  font-size: 0.71rem;
+  font-size: 0.7rem;
   color: var(--text-secondary);
   text-transform: uppercase;
   font-weight: 700;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.45px;
 }
 
 .card-big-val {
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   font-weight: 800;
   color: #fff;
   margin-top: 0.25rem;
@@ -412,7 +412,7 @@ body {
   width: fit-content;
   padding: 0.24rem 0.6rem;
   border-radius: 6px;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -429,7 +429,7 @@ body {
 }
 
 /* =========================================================
-   MARKET TICKER STRIP
+   MARKET TELEMETRY STRIP
    ========================================================= */
 .market-ticker-strip {
   background: rgba(11, 20, 37, 0.9);
@@ -438,7 +438,7 @@ body {
   padding: 0.95rem 1.25rem;
   margin-bottom: 1.5rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   gap: 1rem;
 }
 
@@ -449,25 +449,25 @@ body {
 }
 
 .ticker-lbl {
-  font-size: 0.67rem;
+  font-size: 0.66rem;
   color: var(--text-secondary);
   font-weight: 700;
   letter-spacing: 0.5px;
 }
 
 .ticker-stat-item strong {
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   font-weight: 800;
 }
 
 /* =========================================================
-   PRO EXCHANGE 3-COLUMN TERMINAL (CHART | ORDER BOOK | TRADE)
+   PRO TRADING TERMINAL (CHART | ORDER BOOK | EXECUTION)
    ========================================================= */
 .exchange-pro-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) 235px 330px;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   align-items: stretch;
 }
 
@@ -487,7 +487,7 @@ body {
 }
 
 .live-pill {
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 800;
   padding: 0.16rem 0.5rem;
   border-radius: 999px;
@@ -506,15 +506,16 @@ body {
   display: flex;
   gap: 0.8rem;
   flex-wrap: wrap;
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   color: var(--text-secondary);
   margin-top: 0.35rem;
 }
 
 .chart-mode-group {
   display: flex;
-  gap: 0.35rem;
+  gap: 0.3rem;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .svg-chart-wrap {
@@ -522,7 +523,7 @@ body {
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 0.5rem;
-  height: 260px;
+  height: 265px;
   width: 100%;
   overflow: hidden;
 }
@@ -541,7 +542,7 @@ body {
   margin-top: 0.65rem;
 }
 
-/* ORDER BOOK PANEL */
+/* ORDER BOOK */
 .order-book-panel {
   display: flex;
   flex-direction: column;
@@ -551,7 +552,7 @@ body {
 .ob-head {
   display: flex;
   justify-content: space-between;
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   color: var(--text-secondary);
   margin-bottom: 0.45rem;
   text-transform: uppercase;
@@ -570,7 +571,7 @@ body {
   align-items: center;
   padding: 0.32rem 0.45rem;
   border-radius: 5px;
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   cursor: pointer;
   overflow: hidden;
   transition: background 0.15s ease;
@@ -623,15 +624,15 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
 }
 
 .ob-spread-bar span {
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   color: var(--text-secondary);
 }
 
-/* SPOT & LIMIT TRADE PANEL */
+/* ORDER EXECUTION PANEL */
 .trade-panel {
   display: flex;
   flex-direction: column;
@@ -645,13 +646,13 @@ body {
 }
 
 .trade-tab-btn {
-  padding: 0.6rem;
+  padding: 0.58rem;
   border-radius: 9px;
   border: 1px solid var(--border-subtle);
   background: #020B16;
   color: var(--text-secondary);
   font-weight: 800;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -681,7 +682,7 @@ body {
 .trade-avail-row {
   display: flex;
   justify-content: space-between;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   margin-bottom: 0.65rem;
 }
@@ -701,7 +702,7 @@ body {
   right: 0.8rem;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 800;
   color: var(--neon-cyan);
 }
@@ -739,7 +740,7 @@ body {
   flex-direction: column;
   gap: 0.4rem;
   margin-bottom: 0.85rem;
-  font-size: 0.74rem;
+  font-size: 0.73rem;
 }
 
 .summary-line {
@@ -753,16 +754,16 @@ body {
   padding-top: 0.45rem;
   margin-top: 0.15rem;
   color: #fff;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
 }
 
 .btn-trade-exec {
   width: 100%;
-  padding: 0.85rem;
+  padding: 0.84rem;
   border: none;
   border-radius: 10px;
   font-weight: 800;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -792,7 +793,40 @@ body {
 }
 
 /* =========================================================
-   DUAL ACTION: P2P TRANSFER & FIRST DEPOSIT BONUS
+   INTERACTIVE UTILITIES TRIPLE GRID (CALC | ALERTS | TRADES)
+   ========================================================= */
+.tools-triple-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* =========================================================
+   REWARDS HUB & REFERRAL CONSOLE
+   ========================================================= */
+.referral-banner-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, rgba(16, 27, 45, 0.92), rgba(11, 20, 37, 0.95));
+  border-color: rgba(0, 217, 245, 0.28);
+}
+
+.referral-action-box {
+  width: 340px;
+  max-width: 100%;
+  background: rgba(2, 11, 22, 0.65);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+/* =========================================================
+   DUAL ACTION: P2P & FIRST DEPOSIT INCENTIVE
    ========================================================= */
 .dual-action-grid {
   display: grid;
@@ -838,7 +872,7 @@ body {
   background: rgba(245, 158, 11, 0.12);
   border: 1px solid rgba(245, 158, 11, 0.4);
   color: var(--admin-accent);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 800;
 }
 
@@ -885,7 +919,7 @@ body {
   color: var(--emerald);
   padding: 0.15rem 0.45rem;
   border-radius: 6px;
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 800;
   margin-top: 0.25rem;
 }
@@ -897,7 +931,7 @@ body {
 }
 
 /* =========================================================
-   STAKING VAULT & BLOCK EXPLORER
+   REWARDS / STAKING CARDS & BLOCK EXPLORER
    ========================================================= */
 .section-block {
   margin-bottom: 2.5rem;
@@ -909,7 +943,7 @@ body {
 }
 
 .section-title {
-  font-size: 1.7rem;
+  font-size: 1.68rem;
   font-weight: 800;
   letter-spacing: -0.5px;
 }
@@ -947,7 +981,7 @@ body {
   display: inline-block;
   padding: 0.22rem 0.6rem;
   border-radius: 6px;
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -958,13 +992,13 @@ body {
 }
 
 .prod-title {
-  font-size: 1.12rem;
+  font-size: 1.1rem;
   font-weight: 800;
   margin-bottom: 0.4rem;
 }
 
 .prod-desc {
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   color: var(--text-secondary);
   line-height: 1.5;
   margin-bottom: 1rem;
@@ -976,6 +1010,7 @@ body {
   align-items: center;
   border-top: 1px solid var(--border-subtle);
   padding-top: 0.9rem;
+  gap: 0.5rem;
 }
 
 .stake-active-row {
@@ -1005,11 +1040,11 @@ body {
 }
 
 .wa-left-meta {
-  max-width: 560px;
+  max-width: 580px;
 }
 
 .wa-label-tag {
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 800;
   color: var(--emerald);
   text-transform: uppercase;
@@ -1020,7 +1055,7 @@ body {
   background: linear-gradient(135deg, var(--emerald), var(--neon-cyan));
   color: #020B16;
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   padding: 0.85rem 1.6rem;
   border-radius: 999px;
   display: inline-flex;
@@ -1058,7 +1093,7 @@ body {
   transform: scale(1.1);
 }
 
-/* BLOCK EXPLORER & FILTER */
+/* BLOCK EXPLORER */
 .toolbar-row {
   display: flex;
   justify-content: space-between;
@@ -1102,10 +1137,10 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
-  padding: 0.52rem 0.9rem;
+  padding: 0.5rem 0.88rem;
   border-radius: 10px;
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -1139,7 +1174,7 @@ body {
 }
 
 .tx-type-pill {
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 800;
   padding: 0.16rem 0.5rem;
   border-radius: 5px;
@@ -1151,7 +1186,12 @@ body {
 .tx-type-pill.type-LIMIT_BUY,
 .tx-type-pill.type-STAKE_REWARD,
 .tx-type-pill.type-AIRDROP,
-.tx-type-pill.type-RECHARGE {
+.tx-type-pill.type-RECHARGE,
+.tx-type-pill.type-REWARD_DAILY,
+.tx-type-pill.type-REWARD_WEEKLY,
+.tx-type-pill.type-REWARD_MONTHLY,
+.tx-type-pill.type-REFERRAL_REWARD,
+.tx-type-pill.type-REFERRAL_WELCOME {
   background: rgba(0, 212, 154, 0.14);
   color: var(--emerald);
 }
@@ -1170,7 +1210,7 @@ body {
 }
 
 /* =========================================================
-   BUTTONS, INPUTS, MODALS & ADMIN
+   CONTROLS, MODALS & ADMIN
    ========================================================= */
 .btn-action-icon {
   height: 36px;
@@ -1199,7 +1239,7 @@ body {
   padding: 0.55rem 0.95rem;
   border-radius: 8px;
   font-weight: 800;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -1243,7 +1283,7 @@ body {
   padding: 0.72rem 0.9rem;
   border-radius: 8px;
   outline: none;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   margin-top: 0.35rem;
 }
 
@@ -1263,13 +1303,13 @@ body {
 
 .admin-stat-box span {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   color: var(--text-secondary);
 }
 
 .admin-stat-box strong {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
 }
 
@@ -1282,7 +1322,7 @@ body {
   padding: 0.85rem 1.4rem;
   border-radius: 12px;
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   box-shadow: 0 10px 30px var(--emerald-glow);
   z-index: 10000;
   max-width: 90vw;
@@ -1297,6 +1337,9 @@ body {
   }
   .chart-panel {
     grid-column: 1 / -1;
+  }
+  .tools-triple-grid {
+    grid-template-columns: 1fr 1fr;
   }
   .dual-action-grid {
     grid-template-columns: 1fr;
@@ -1315,18 +1358,22 @@ body {
     margin-bottom: 1.1rem;
   }
   .brand-meta h1 {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
   }
   .hero-glass-card {
     padding: 2rem 1.2rem;
   }
   .hero-main-title {
-    font-size: 1.95rem;
+    font-size: 1.9rem;
   }
   .exchange-pro-grid,
+  .tools-triple-grid,
   .staking-pools-grid,
   .recharge-grid-compact {
     grid-template-columns: 1fr;
+  }
+  .referral-action-box {
+    width: 100%;
   }
   .whatsapp-support-box {
     padding: 1.35rem;
