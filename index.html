@@ -1,29 +1,162 @@
 <!doctype html>
-<html lang="ms">
+<html lang="ms" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300D49A'><path d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z'/><path d='M3 6h18'/><path d='M16 10a4 4 0 0 1-8 0'/></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>BakaHub Market – Premium Digital Marketplace</title>
-    
-    <!-- Meta SEO & Open Graph -->
-    <meta name="description" content="Gedung templat web eksklusif, kod sumber developer dan akaun premium berlesen dengan sokongan pantas." />
-    <meta property="og:title" content="BakaHub Market – Your Digital Marketplace" />
-    <meta property="og:description" content="Segalanya untuk projek digital anda. Templat berkualiti tinggi dan langganan premium." />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <title>BakaCoin (BKC) – Terminal Kripto, Dompet & Staking Generasi Baharu</title>
+
+    <!-- Favicon SVG Kripto BakaCoin -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%2300D49A'/><stop offset='100%25' stop-color='%2300D9F5'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='%23020B16'/><circle cx='32' cy='32' r='22' fill='none' stroke='url(%23g)' stroke-width='4'/><path d='M38 22H27a5 5 0 0 0 0 10h10a5 5 0 0 1 0 10H25M32 16v32' fill='none' stroke='url(%23g)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23020B16'/><circle cx='32' cy='32' r='20' fill='none' stroke='%2300D49A' stroke-width='4'/><path d='M32 18v28M26 24h10a4 4 0 0 1 0 8H26h11a4 4 0 0 1 0 8H26' fill='none' stroke='%2300D9F5' stroke-width='3.5' stroke-linecap='round'/></svg>"
+    />
+
+    <!-- SEO & Social Graph (Open Graph + Twitter Card) -->
+    <meta
+      name="description"
+      content="Platform pertukaran kripto BakaCoin (BKC). Dagangan Spot BKC/MYR masa nyata, dompet dwi-matawang, pindahan P2P tanpa yuran, Block Explorer dan Staking APY sehingga 32%."
+    />
+    <meta
+      name="keywords"
+      content="BakaCoin, BKC, Kripto Malaysia, Crypto Exchange, Staking BKC, Dompet Digital, Block Explorer"
+    />
+    <meta name="author" content="BakaCoin Network" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:site_name" content="BakaCoin Network" />
+    <meta property="og:title" content="BakaCoin (BKC) – Terminal Kripto & Dompet Digital" />
+    <meta
+      property="og:description"
+      content="Miliki, dagang dan gandakan aset BakaCoin (BKC) dengan carta langsung, pindahan P2P pantas & ganjaran Staking Vault."
+    />
     <meta property="og:type" content="website" />
-    
-    <!-- PWA & Mobile Web App -->
+    <meta property="og:locale" content="ms_MY" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BakaCoin (BKC) – Platform Kripto & Dompet Digital" />
+    <meta
+      name="twitter:description"
+      content="Terminal dagangan BKC/MYR masa nyata, Staking APY tinggi & Block Explorer."
+    />
+
+    <!-- PWA & Mobile Status Bar -->
     <meta name="theme-color" content="#020B16" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="BakaCoin" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Structured Data (SEO JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "BakaCoin (BKC) Exchange & Wallet",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ms",
+        "description": "Platform dagangan kripto BakaCoin (BKC/MYR), dompet digital, pindahan P2P dan Staking Vault."
+      }
+    </script>
+
+    <!-- Prestasi Fon: DNS Prefetch + Preconnect -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Gaya Kritikal Boot Screen (Hilang automatik selepas React mount) -->
+    <style>
+      html,
+      body {
+        background-color: #020b16;
+        color: #f8fafc;
+        margin: 0;
+        padding: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      }
+
+      #bkc-preloader {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background:
+          radial-gradient(circle at 20% 10%, rgba(0, 217, 245, 0.1), transparent 45%),
+          radial-gradient(circle at 80% 90%, rgba(0, 212, 154, 0.1), transparent 45%),
+          #020b16;
+      }
+
+      .bkc-loader-ring {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        border: 3px solid rgba(0, 217, 245, 0.15);
+        border-top-color: #00d49a;
+        border-right-color: #00d9f5;
+        animation: bkcSpin 0.85s linear infinite;
+        box-shadow: 0 0 24px rgba(0, 212, 154, 0.25);
+      }
+
+      .bkc-loader-text {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: #00d9f5;
+        text-transform: uppercase;
+      }
+
+      @keyframes bkcSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
   </head>
-  <body style="background-color: #020B16; margin: 0; padding: 0;">
-    <div id="root"></div>
+
+  <body>
+    <noscript>
+      <div
+        style="
+          padding: 2rem;
+          text-align: center;
+          color: #f8fafc;
+          background: #020b16;
+          font-family: sans-serif;
+        "
+      >
+        <h2>JavaScript Diperlukan</h2>
+        <p>Sila aktifkan JavaScript pada pelayar anda untuk mengakses terminal kripto BakaCoin (BKC).</p>
+      </div>
+    </noscript>
+
+    <div id="root">
+      <!-- Preloader automatik digantikan oleh React sebaik sahaja aplikasi siap dimuatkan -->
+      <div id="bkc-preloader" aria-label="Memuatkan BakaCoin">
+        <div class="bkc-loader-ring"></div>
+        <div class="bkc-loader-text">Menyambung ke Rangkaian BakaCoin...</div>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
