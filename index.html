@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ms" class="dark">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -11,9 +11,9 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="format-detection" content="telephone=no" />
 
-    <title>BakaCoin (BKC) – Terminal Kripto, Dompet & Staking Generasi Baharu</title>
+    <title>BakaCoin (BKC) – Digital Asset Exchange, Wallet & Staking Terminal</title>
 
-    <!-- Favicon SVG Kripto BakaCoin -->
+    <!-- BakaCoin Vector Brand Icon -->
     <link
       rel="icon"
       type="image/svg+xml"
@@ -24,32 +24,32 @@
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23020B16'/><circle cx='32' cy='32' r='20' fill='none' stroke='%2300D49A' stroke-width='4'/><path d='M32 18v28M26 24h10a4 4 0 0 1 0 8H26h11a4 4 0 0 1 0 8H26' fill='none' stroke='%2300D9F5' stroke-width='3.5' stroke-linecap='round'/></svg>"
     />
 
-    <!-- SEO & Social Graph (Open Graph + Twitter Card) -->
+    <!-- SEO & Social Metadata -->
     <meta
       name="description"
-      content="Platform pertukaran kripto BakaCoin (BKC). Dagangan Spot BKC/MYR masa nyata, dompet dwi-matawang, pindahan P2P tanpa yuran, Block Explorer dan Staking APY sehingga 32%."
+      content="BakaCoin (BKC) institutional digital asset platform. Execute real-time BKC/MYR spot and limit orders, manage multi-currency wallets, earn staking yields, claim periodic rewards, and explore live ledger blocks."
     />
     <meta
       name="keywords"
-      content="BakaCoin, BKC, Kripto Malaysia, Crypto Exchange, Staking BKC, Dompet Digital, Block Explorer"
+      content="BakaCoin, BKC, Digital Asset Exchange, Crypto Wallet, MYR Crypto Trading, Staking Vault, Referral Program, Block Explorer"
     />
     <meta name="author" content="BakaCoin Network" />
     <meta name="robots" content="index, follow" />
 
     <meta property="og:site_name" content="BakaCoin Network" />
-    <meta property="og:title" content="BakaCoin (BKC) – Terminal Kripto & Dompet Digital" />
+    <meta property="og:title" content="BakaCoin (BKC) – Digital Asset Exchange & Wallet Terminal" />
     <meta
       property="og:description"
-      content="Miliki, dagang dan gandakan aset BakaCoin (BKC) dengan carta langsung, pindahan P2P pantas & ganjaran Staking Vault."
+      content="Trade BakaCoin (BKC/MYR) starting from cents, earn periodic rewards, invite partners for BKC bonuses, and stake in high-yield vaults."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ms_MY" />
+    <meta property="og:locale" content="en_MY" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="BakaCoin (BKC) – Platform Kripto & Dompet Digital" />
+    <meta name="twitter:title" content="BakaCoin (BKC) – Digital Asset Exchange & Wallet" />
     <meta
       name="twitter:description"
-      content="Terminal dagangan BKC/MYR masa nyata, Staking APY tinggi & Block Explorer."
+      content="Real-time BKC/MYR order book, OHLC candlestick terminal, staking vaults, periodic claims, and live block explorer."
     />
 
     <!-- PWA & Mobile Status Bar -->
@@ -58,20 +58,20 @@
     <meta name="apple-mobile-web-app-title" content="BakaCoin" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-    <!-- Structured Data (SEO JSON-LD) -->
+    <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "BakaCoin (BKC) Exchange & Wallet",
+        "name": "BakaCoin (BKC) Digital Asset Exchange",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Web",
-        "inLanguage": "ms",
-        "description": "Platform dagangan kripto BakaCoin (BKC/MYR), dompet digital, pindahan P2P dan Staking Vault."
+        "inLanguage": "en",
+        "description": "Digital asset trading terminal, MYR/BKC dual wallet, staking vaults, periodic loyalty rewards, and referral network."
       }
     </script>
 
-    <!-- Prestasi Fon: DNS Prefetch + Preconnect -->
+    <!-- Font Performance -->
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,7 +81,7 @@
       rel="stylesheet"
     />
 
-    <!-- Gaya Kritikal Boot Screen (Hilang automatik selepas React mount) -->
+    <!-- Critical Boot Preloader -->
     <style>
       html,
       body {
@@ -98,16 +98,16 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 14px;
+        gap: 16px;
         background:
-          radial-gradient(circle at 20% 10%, rgba(0, 217, 245, 0.1), transparent 45%),
-          radial-gradient(circle at 80% 90%, rgba(0, 212, 154, 0.1), transparent 45%),
+          radial-gradient(circle at 20% 10%, rgba(0, 217, 245, 0.09), transparent 45%),
+          radial-gradient(circle at 80% 90%, rgba(0, 212, 154, 0.09), transparent 45%),
           #020b16;
       }
 
       .bkc-loader-ring {
-        width: 54px;
-        height: 54px;
+        width: 52px;
+        height: 52px;
         border-radius: 50%;
         border: 3px solid rgba(0, 217, 245, 0.15);
         border-top-color: #00d49a;
@@ -118,9 +118,9 @@
 
       .bkc-loader-text {
         font-family: "JetBrains Mono", monospace;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 700;
-        letter-spacing: 1.5px;
+        letter-spacing: 1.8px;
         color: #00d9f5;
         text-transform: uppercase;
       }
@@ -144,16 +144,15 @@
           font-family: sans-serif;
         "
       >
-        <h2>JavaScript Diperlukan</h2>
-        <p>Sila aktifkan JavaScript pada pelayar anda untuk mengakses terminal kripto BakaCoin (BKC).</p>
+        <h2>JavaScript Required</h2>
+        <p>Please enable JavaScript in your browser to access the BakaCoin (BKC) Digital Asset Terminal.</p>
       </div>
     </noscript>
 
     <div id="root">
-      <!-- Preloader automatik digantikan oleh React sebaik sahaja aplikasi siap dimuatkan -->
-      <div id="bkc-preloader" aria-label="Memuatkan BakaCoin">
+      <div id="bkc-preloader" aria-label="Loading BakaCoin Terminal">
         <div class="bkc-loader-ring"></div>
-        <div class="bkc-loader-text">Menyambung ke Rangkaian BakaCoin...</div>
+        <div class="bkc-loader-text">Initializing BakaCoin Network Terminal...</div>
       </div>
     </div>
 
