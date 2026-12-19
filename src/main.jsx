@@ -2,98 +2,80 @@ import React, { useState, useEffect } from "react";
 import ReactDOM from "react-dom/client";
 import "./style.css";
 import {
-  GraduationCap, Cpu, Sparkles, BookOpen, Code2, Layers, Award,
+  GraduationCap, Cpu, Sparkles, BookOpen, Code2, Award,
   ArrowRight, ArrowUpRight, Mail, Send, CheckCircle2, Copy,
   Terminal, Brain, Users, Briefcase, Menu, X, ExternalLink,
-  Github, Linkedin, Play, Compass
+  Github, Linkedin, Play, MessageSquare, ScrollText, Feather,
+  ShieldCheck, Bot
 } from "lucide-react";
 
 // ============================================================================
-// EDITABLE PORTFOLIO CONFIGURATION (SWAP WITH YOUR PERSONAL DETAILS)
+// KONFIGURASI PROFIL GURU (UBAH MAKLUMAT ANDA DI SINI)
 // ============================================================================
 const PORTFOLIO_CONFIG = {
-  brandShort: "NEXUS.EDU",
-  fullName: "Dr. Amirul Hakim", // Tukar kepada nama anda
-  email: "amirul.edtech@example.com",
-  location: "Kuala Lumpur, Malaysia",
-  availability: "Open for AI Workshops & EdTech Advisory",
+  brandShort: "CIKGU.AI",
+  fullName: "Cikgu Amirul Hakim", // Tukar kepada nama anda
+  titleBadge: "GURU SEJARAH & BAHASA MELAYU · INOVATOR EDTECH & AI",
+  email: "cikgu.amirul@example.com",
+  location: "Malaysia",
+  availability: "Terbuka untuk Bengkel AI & Perkongsian PdPc",
   roles: [
-    "AI Curriculum Architect",
-    "EdTech Systems Engineer",
-    "Technical Educator & Mentor"
+    "Guru Sejarah & Bahasa Melayu",
+    "Pembina Bahan PdPc Berbantukan AI",
+    "Fasilitator Teknologi Pendidikan (EdTech)"
   ],
-  bio: "Bridging foundational computer science pedagogy with applied artificial intelligence. Designing production-grade learning platforms, LLM-powered tutoring workflows, and industry-aligned engineering bootcamps.",
+  bio: "Menggabungkan pedagogi Sejarah dan Bahasa Melayu berteraskan KSSM dengan kecerdasan buatan (AI) serta teknologi web interaktif bagi melahirkan pembelajaran bilik darjah yang aktif, kritis, dan relevan dengan era digital.",
   githubUrl: "https://github.com",
   linkedinUrl: "https://linkedin.com",
   metrics: [
-    { label: "Learners Mentored", value: "2,400+", icon: Users },
-    { label: "AI & Tech Workshops", value: "48", icon: GraduationCap },
-    { label: "Deployed EdTech Systems", value: "14", icon: Cpu },
-    { label: "Curriculum Satisfaction", value: "98.4%", icon: Award }
+    { label: "Murid Dibimbing", value: "1,850+", icon: Users },
+    { label: "Bengkel PdPc & AI", value: "36", icon: GraduationCap },
+    { label: "Inovasi Bahan Digital", value: "14", icon: Cpu },
+    { label: "Impak Minat Murid", value: "96.8%", icon: Award }
   ]
 };
 
-const LESSON_BLUEPRINTS = {
-  ml: {
-    title: "Applied Machine Learning Foundations",
-    tools: ["Python", "Scikit-Learn", "JupyterLab"],
+// PENJANA RPH DIGITAL & AKTIVITI PDPC (SEJARAH + BAHASA MELAYU)
+const RPH_BLUEPRINTS = {
+  sejarah: {
+    title: "PdPc Sejarah KSSM Berbantukan AI",
+    tools: ["SejarahVerse AI", "Garis Masa Interaktif", "Quizizz / Kahoot"],
     levels: {
-      student: {
-        outcome: "Build and evaluate a real-world classification model from raw CSV data.",
-        lab: "Hands-on Titanic & Campus Grade Predictor notebook with visual decision boundaries.",
-        rubric: "Data cleaning (30%), Model evaluation metrics (40%), Clear visual storytelling (30%)."
+      menengahRendah: {
+        objektif: "Murid dapat menyusun kronologi Kesultanan Melayu Melaka serta menjelaskan faktor kegemilangannya secara berstruktur.",
+        aktiviti: "Simulasi 'Temu Bual Tokoh Sejarah' menggunakan AI berpandukan fakta buku teks, diikuti aktiviti peta minda berkumpulan.",
+        pentaksiran: "PBD Tahap Penguasaan (TP4–TP6): Pembentangan bukti sejarah dan kuiz kronologi pantas."
       },
-      educator: {
-        outcome: "Design intuitive visual metaphors to explain gradient descent and overfitting without heavy calculus.",
-        lab: "Interactive slider simulation lab for classroom projection and live student polling.",
-        rubric: "Concept accessibility (40%), Guided inquiry prompts (30%), Misconception checks (30%)."
+      spm: {
+        objektif: "Murid dapat menganalisis isu Perlembagaan Persekutuan dan menjawab soalan KBAT Sejarah SPM dengan huraian fakta yang tepat.",
+        aktiviti: "Debat berpandukan dokumen sejarah digital bersama semakan hujah dan pembinaan rangka esei berbantukan AI.",
+        pentaksiran: "Penilaian rubrik kertas 2 SPM: Fakta (40%), Huraian bersebab-akibat (35%), Contoh & inferens (25%)."
       },
-      engineer: {
-        outcome: "Transition notebooks into reproducible training pipelines with feature validation and model versioning.",
-        lab: "FastAPI inference microservice wrapped in Docker with automated drift checks.",
-        rubric: "Pipeline modularity (35%), Latency benchmarks (35%), Test coverage (30%)."
+      guru: {
+        objektif: "Guru dapat membina bahan visual zaman silam dan soalan KBAT Sejarah yang menarik dalam masa kurang 15 minit.",
+        aktiviti: "Bengkel praktikal penulisan prompt berfakta KSSM untuk mengelakkan halusinasi sejarah dan menghasilkan infografik PdPc.",
+        pentaksiran: "Penghasilan 1 set RPH lengkap berserta slaid interaktif dan modul pentaksiran digital."
       }
     }
   },
-  llm: {
-    title: "Prompt Engineering & RAG Architecture",
-    tools: ["OpenAI / Gemini API", "Vector DB", "LangChain"],
+  bm: {
+    title: "PdPc Bahasa Melayu & Penulisan Pintar",
+    tools: ["KalamPintar AI", "Korpus DBP", "Padlet / Google Classroom"],
     levels: {
-      student: {
-        outcome: "Craft structured system prompts and reduce hallucinations using grounded context.",
-        lab: "Build a personal study-notes Q&A assistant over PDF lecture slides.",
-        rubric: "Prompt clarity (30%), Citation accuracy (40%), Edge-case handling (30%)."
+      menengahRendah: {
+        objektif: "Murid dapat mengenal pasti kesalahan tatabahasa (sintaksis & morfologi) serta menggunakan peribahasa yang tepat dalam ayat.",
+        aktiviti: "Permainan 'Detektif Bahasa': Murid mengesan dan membetulkan ayat janaan AI yang mengandungi kesilapan imbuhan serta ejaan.",
+        pentaksiran: "PBD Lisan & Penulisan: Skor ketepatan tatabahasa dan pembinaan perenggan isi yang kohesif."
       },
-      educator: {
-        outcome: "Establish safe, ethical AI co-pilots for automated formative feedback and rubric drafting.",
-        lab: "Configure a Socratic AI tutor that guides students with hints instead of direct answers.",
-        rubric: "Pedagogical alignment (45%), Guardrail safety (30%), Bias audit (25%)."
+      spm: {
+        objektif: "Murid dapat menghasilkan karangan respons terbuka SPM yang matang menggunakan penanda wacana dan kosa kata luas.",
+        aktiviti: "Bimbingan langkah demi langkah bersama tutor AI (mod Sokratik: memberi cadangan penambahbaikan gaya bahasa tanpa menulis keseluruhan karangan).",
+        pentaksiran: "Semakan berdasarkan rubrik Cemerlang SPM: Idea relevan (40%), Bahasa gramatis (40%), Pengolahan (20%)."
       },
-      engineer: {
-        outcome: "Architect hybrid semantic + keyword retrieval pipelines with streaming responses and eval suites.",
-        lab: "Production RAG service with chunking optimization, reranking, and hallucination scoring.",
-        rubric: "Retrieval precision@k (40%), Token cost efficiency (30%), Eval automation (30%)."
-      }
-    }
-  },
-  fullstack: {
-    title: "Modern Full-Stack Web & API Systems",
-    tools: ["React 18", "Node.js", "PostgreSQL"],
-    levels: {
-      student: {
-        outcome: "Ship a responsive single-page application connected to a live REST API.",
-        lab: "Interactive campus resource booking app with state management and form validation.",
-        rubric: "UI responsiveness (35%), Clean component hierarchy (35%), API error handling (30%)."
-      },
-      educator: {
-        outcome: "Structure project-based coding assessments that deter copy-paste and encourage debugging.",
-        lab: "Broken-code diagnostic workshop with live pair-programming checkpoints.",
-        rubric: "Diagnostic clarity (40%), Incremental milestones (30%), Code review rubric (30%)."
-      },
-      engineer: {
-        outcome: "Implement scalable authentication, optimistic UI updates, and zero-downtime CI/CD.",
-        lab: "Multi-tenant dashboard with role-based access control and automated Playwright tests.",
-        rubric: "Security posture (40%), Query optimization (30%), CI pipeline reliability (30%)."
+      guru: {
+        objektif: "Guru Bahasa Melayu dapat memanfaatkan AI untuk menyediakan bahan rangsangan karangan dan pembezaan tahap murid (differentiated learning).",
+        aktiviti: "Makmal pembinaan rubrik semakan karangan pantas dan penjanaan teks pemahaman pelbagai aras kebolehan.",
+        pentaksiran: "Portfolio mini bahan bantu mengajar (BBM) digital sedia guna untuk bilik darjah."
       }
     }
   }
@@ -101,164 +83,203 @@ const LESSON_BLUEPRINTS = {
 
 const PROJECTS = [
   {
-    id: "socratic-ai",
-    category: "ai",
-    categoryLabel: "AI Systems",
-    title: "SocraticLab – Adaptive AI Coding Mentor",
-    summary: "An LLM-driven tutoring engine that guides programming students through debugging via Socratic questioning rather than revealing raw solutions.",
-    impact: "Reduced average student debugging frustration time by 41% across 3 cohort trials.",
-    architecture: "React frontend + Node.js orchestration layer + custom pedagogical guardrail prompts & AST code parser.",
-    stack: ["React", "LLM APIs", "Node.js", "AST Parser"],
+    id: "sejarahverse",
+    category: "sejarah",
+    categoryLabel: "Inovasi Sejarah",
+    title: "SejarahVerse AI – Simulasi Dialog Tokoh & Garis Masa",
+    summary: "Aplikasi web interaktif yang membolehkan murid menemu bual tokoh sejarah secara simulasi berpandukan fakta buku teks KSSM.",
+    impact: "Meningkatkan penglibatan aktif murid sebanyak 44% dalam topik Sejarah Tingkatan 4 & 5.",
+    architecture: "Antara muka React + prompt kawalan fakta KSSM + garis masa visual interaktif.",
+    stack: ["React", "AI Prompt Guardrail", "KSSM Sejarah"],
     demoUrl: "https://github.com",
     repoUrl: "https://github.com"
   },
   {
-    id: "edupulse-lms",
-    category: "edtech",
-    categoryLabel: "EdTech Platforms",
-    title: "EduPulse – Interactive Cohort Analytics Portal",
-    summary: "Real-time classroom telemetry dashboard enabling lecturers to spot struggling learners early through lab completion velocity.",
-    impact: "Adopted by 18 instructors managing over 900 undergraduate computing students.",
-    architecture: "Event-driven telemetry collector with PostgreSQL materialized views and responsive Recharts/SVG visualizations.",
-    stack: ["TypeScript", "Next.js", "PostgreSQL", "Tailwind"],
+    id: "kalampintar",
+    category: "bm",
+    categoryLabel: "Inovasi Bahasa Melayu",
+    title: "KalamPintar – Jurulatih Karangan & Tatabahasa SPM",
+    summary: "Sistem bimbingan penulisan Bahasa Melayu berasaskan AI yang menilai struktur perenggan, kata hubung, dan penggunaan peribahasa.",
+    impact: "Membantu 180+ calon SPM meningkatkan kelancaran huraian isi dan ketepatan tatabahasa.",
+    architecture: "Enjin analisis teks BM + maklum balas Sokratik tanpa menjana jawapan tiruan secara terus.",
+    stack: ["EdTech AI", "Rubrik SPM", "JavaScript"],
     demoUrl: "https://github.com",
     repoUrl: "https://github.com"
   },
   {
-    id: "ai-ethics-kit",
-    category: "curriculum",
-    categoryLabel: "Curriculum & Labs",
-    title: "AI Literacy & Ethics Open Syllabus",
-    summary: "A modular 8-week curriculum package equipping non-technical educators and school leaders to integrate generative AI responsibly.",
-    impact: "Downloaded by 120+ educators across ASEAN vocational and secondary institutions.",
-    architecture: "Interactive markdown workbooks, classroom slide decks, grading rubrics, and sandbox prompt exercises.",
-    stack: ["Instructional Design", "Markdown", "Prompt Frameworks"],
+    id: "arkib-kssm",
+    category: "tech",
+    categoryLabel: "Platform EdTech",
+    title: "ArkibDigital – Portal Nota & PBD Sejarah / BM",
+    summary: "Pusat sehenti nota padat, audio ringkasan, dan kuiz adaptif untuk ulang kaji pantas murid sebelum peperiksaan.",
+    impact: "Digunakan secara aktif oleh lebih 600 murid dan 12 guru panitia di peringkat daerah.",
+    architecture: "Aplikasi web ringan mesra telefon pintar dengan penjejak penguasaan topik PBD.",
+    stack: ["React", "Web Audio", "Analitik PBD"],
     demoUrl: "https://github.com",
     repoUrl: "https://github.com"
   },
   {
-    id: "vision-grader",
-    category: "ai",
-    categoryLabel: "AI Systems",
-    title: "DiagramEval – Multimodal Lab Reviewer",
-    summary: "Computer-vision assisted feedback tool that evaluates student-drawn system architecture and ERD diagrams against rubric criteria.",
-    impact: "Cut grading turnaround from 5 days to under 4 hours for 200-student database courses.",
-    architecture: "Multimodal vision API pipeline paired with human-in-the-loop lecturer verification console.",
-    stack: ["Python", "Vision LLM", "FastAPI", "React"],
+    id: "detektif-bahasa",
+    category: "bm",
+    categoryLabel: "Inovasi Bahasa Melayu",
+    title: "Detektif Bahasa – Gamifikasi Morfologi & Sintaksis",
+    summary: "Permainan web interaktif bagi melatih murid mengesan kesilapan imbuhan, kata sendi nama, dan struktur ayat majmuk.",
+    impact: "Mengurangkan kesilapan lazim tatabahasa murid dalam ujian bertulis sebanyak 35%.",
+    architecture: "Enjin kuiz berasaskan tahap kesukaran dengan papan skor bilik darjah.",
+    stack: ["HTML5 / CSS", "React", "Gamifikasi"],
     demoUrl: "https://github.com",
     repoUrl: "https://github.com"
   },
   {
-    id: "code-sandbox",
-    category: "edtech",
-    categoryLabel: "EdTech Platforms",
-    title: "BrowserLab – Zero-Setup Web Dev Studio",
-    summary: "Lightweight browser-based coding environment tailored for low-spec school Chromebooks with instant live preview.",
-    impact: "Eliminated 100% of local environment setup delays during 3-hour public workshops.",
-    architecture: "Sandboxed iframe execution runner with local persistence and shareable snapshot URLs.",
-    stack: ["React", "Web Workers", "Monaco / CodeMirror"],
+    id: "kit-ai-guru",
+    category: "tech",
+    categoryLabel: "Latihan Guru & AI",
+    title: "Kit AI Guru Kemanusiaan & Bahasa",
+    summary: "Modul panduan praktikal untuk guru membina RPH, soalan KBAT, dan poster pengajaran menggunakan AI secara beretika.",
+    impact: "Dimuat turun dan digunakan dalam 15 sesi LDP peringkat sekolah dan PPD.",
+    architecture: "Himpunan templat prompt berstruktur untuk subjek Sejarah, Bahasa Melayu, dan Geografi.",
+    stack: ["AI Literacy", "RPH Digital", "LDP Guru"],
     demoUrl: "https://github.com",
     repoUrl: "https://github.com"
   },
   {
-    id: "ml-bootcamp",
-    category: "curriculum",
-    categoryLabel: "Curriculum & Labs",
-    title: "Practical ML & Data Engineering Track",
-    summary: "12-week industry-ready syllabus bridging Python fundamentals, SQL analytics, and deployable machine learning APIs.",
-    impact: "86% graduate placement rate into junior data and software engineering roles.",
-    architecture: "Weekly capstone sprints, automated GitHub Classroom grading, and mock technical interviews.",
-    stack: ["Python", "FastAPI", "SQL", "GitHub Actions"],
+    id: "peta-empayar",
+    category: "sejarah",
+    categoryLabel: "Inovasi Sejarah",
+    title: "Atlas Sejarah Interaktif Nusantara",
+    summary: "Peta laluan perdagangan, kerajaan awal Alam Melayu, dan titik peristiwa kemerdekaan lengkap dengan kad fakta ringkas.",
+    impact: "Memudahkan murid memvisualisasikan lokasi geografi sejarah tanpa hafalan semata-mata.",
+    architecture: "Komponen peta SVG interaktif dengan penapis era zaman dan soalan pengukuhan.",
+    stack: ["SVG Interaktif", "React", "Visual PdPc"],
     demoUrl: "https://github.com",
     repoUrl: "https://github.com"
   }
 ];
 
+const CERTIFICATES = [
+  {
+    year: "2025",
+    title: "Ikon Guru Inovatif Teknologi Pendidikan & AI",
+    issuer: "Kolokium Inovasi Pendidikan Peringkat Negeri",
+    badge: "Anugerah Utama"
+  },
+  {
+    year: "2024",
+    title: "Google Certified Educator (Level 1 & 2)",
+    issuer: "Google for Education",
+    badge: "Disahkan"
+  },
+  {
+    year: "2024",
+    title: "Pembentang Kajian Tindakan: AI dalam Penulisan BM",
+    issuer: "Simposium Pendidikan Bahasa & Sastera",
+    badge: "Pembentang"
+  },
+  {
+    year: "2023",
+    title: "Pembangun Modul PdPc Digital Sejarah KSSM",
+    issuer: "Bengkel Pemerkasaan Panitia Daerah",
+    badge: "Jurulatih"
+  }
+];
+
 const SKILLS = [
-  { name: "Generative AI & RAG Architectures", domain: "ai", level: 94 },
-  { name: "Python, Scikit-Learn & FastAPI", domain: "ai", level: 90 },
-  { name: "React, TypeScript & Next.js", domain: "tech", level: 95 },
-  { name: "Cloud Deployment & API Security", domain: "tech", level: 88 },
-  { name: "Curriculum Design & Bloom's Taxonomy", domain: "edu", level: 96 },
-  { name: "Technical Workshop Facilitation", domain: "edu", level: 95 }
+  { name: "Pedagogi Sejarah KSSM & KBAT", domain: "edu", level: 96 },
+  { name: "Pengajaran Bahasa Melayu, Karangan & Tatabahasa", domain: "edu", level: 97 },
+  { name: "Integrasi AI dalam PdPc & Reka Bentuk Prompt", domain: "ai", level: 93 },
+  { name: "Etika AI Pendidikan & Pentaksiran PBD", domain: "ai", level: 90 },
+  { name: "Pembangunan Web EdTech (React, HTML, CSS)", domain: "tech", level: 88 },
+  { name: "Gamifikasi & Analitik Pembelajaran Murid", domain: "tech", level: 91 }
 ];
 
 const TIMELINE_DATA = {
-  educator: [
+  mengajar: [
     {
-      period: "2023 – Present",
-      role: "Lead AI & Software Engineering Educator",
-      org: "Nexus Tech Academy",
-      detail: "Designed and delivered intensive AI engineering, full-stack React, and prompt architecture cohorts for university faculty and industry upskilling."
+      period: "2021 – Kini",
+      role: "Guru Sejarah & Bahasa Melayu (Menengah Atas & Rendah)",
+      org: "Sekolah Menengah Kebangsaan",
+      detail: "Mengajar Sejarah dan Bahasa Melayu KSSM, membimbing calon SPM, serta menerajui inovasi PdPc digital di peringkat panitia."
     },
     {
-      period: "2020 – 2023",
-      role: "Senior Lecturer in Computing & EdTech",
-      org: "Faculty of Computing & Digital Innovation",
-      detail: "Taught Software Engineering, Human-Computer Interaction, and Applied AI while supervising 30+ final-year capstone systems."
+      period: "2019 – 2021",
+      role: "Penyelaras Teknologi Pendidikan & Kelab Inovasi",
+      org: "Unit Akademik & ICT Sekolah",
+      detail: "Melatih guru menggunakan pelantar pembelajaran digital, kuiz interaktif, dan pengurusan data PBD secara berpusat."
     }
   ],
-  engineering: [
+  teknologi: [
     {
-      period: "2022 – Present",
-      role: "Principal EdTech & AI Systems Consultant",
-      org: "Independent Advisory",
-      detail: "Architected custom LMS analytics dashboards, AI rubric assistants, and automated assessment pipelines for training providers."
+      period: "2023 – Kini",
+      role: "Pembangun Alat Bantu Mengajar Berasaskan AI & Web",
+      org: "Inisiatif EdTech Kendiri",
+      detail: "Membina aplikasi mikro seperti SejarahVerse AI dan KalamPintar untuk membantu ulang kaji kendiri murid di luar waktu kelas."
     },
     {
-      period: "2018 – 2020",
-      role: "Full-Stack Software Engineer",
-      org: "CloudScale Digital",
-      detail: "Built enterprise web portals, RESTful microservices, and real-time analytics interfaces serving 50,000+ monthly active users."
-    }
-  ],
-  credentials: [
-    {
-      period: "2025",
-      role: "Certified Generative AI Solutions Architect",
-      org: "Cloud & AI Standards Board",
-      detail: "Specialized in enterprise RAG evaluation, safety guardrails, and cost-efficient inference architecture."
-    },
-    {
-      period: "2022",
-      role: "HRD Corp Certified Technical Trainer",
-      org: "National Human Resource Development",
-      detail: "Accredited facilitator for corporate AI literacy, software engineering, and digital transformation bootcamps."
+      period: "2022 – Kini",
+      role: "Penceramah & Fasilitator Bengkel AI untuk Pendidik",
+      org: "LDP Sekolah & Komuniti Guru",
+      detail: "Mengendalikan sesi perkongsian praktikal cara menggunakan AI untuk menjana RPH, bahan visual Sejarah, dan latihan tatabahasa."
     }
   ]
+};
+
+// ENJIN BALASAN CHATBOT PORTFOLIO
+const generateBotReply = (query) => {
+  const q = query.toLowerCase();
+  if (q.includes("sejarah")) {
+    return "Dalam subjek Sejarah, saya menggabungkan garis masa interaktif (Atlas Nusantara) dan simulasi dialog tokoh berbantukan AI (SejarahVerse AI) yang dikawal rapi mengikut fakta buku teks KSSM serta fokus kepada soalan KBAT SPM.";
+  }
+  if (q.includes("bahasa") || q.includes("bm") || q.includes("karangan")) {
+    return "Untuk Bahasa Melayu, saya membangunkan KalamPintar dan Detektif Bahasa bagi melatih murid menulis karangan yang kohesif, menggunakan peribahasa yang tepat, serta mengesan kesalahan tatabahasa secara gamifikasi.";
+  }
+  if (q.includes("ai") || q.includes("tech") || q.includes("teknologi")) {
+    return "Pendekatan saya ialah 'AI sebagai Pembantu Pedagogi, bukan pengganti guru'. AI digunakan untuk memperibadikan latihan murid, memvisualisasikan peristiwa sejarah, dan menjimatkan masa guru membina BBM.";
+  }
+  if (q.includes("sijil") || q.includes("anugerah") || q.includes("bengkel") || q.includes("jemput")) {
+    return `Saya menerima pengiktirafan Ikon Guru Inovatif EdTech & Google Certified Educator, serta aktif mengendalikan bengkel AI dalam PdPc. Untuk jemputan ceramah atau kolaborasi, hubungi ${PORTFOLIO_CONFIG.email} atau guna borang di bahagian bawah.`;
+  }
+  return "Terima kasih kerana bertanya! Saya ialah pembantu maya portfolio Cikgu. Anda boleh bertanya tentang pendekatan PdPc Sejarah, inovasi Bahasa Melayu, projek EdTech & AI, atau cara menjemput saya untuk bengkel guru.";
 };
 
 function App() {
   const [roleIdx, setRoleIdx] = useState(0);
   const [mobileMenu, setMobileMenu] = useState(false);
 
-  // Interactive AI Lesson Lab state
-  const [labTopic, setLabTopic] = useState("llm");
-  const [labLevel, setLabLevel] = useState("educator");
-  const [labGeneratedCount, setLabGeneratedCount] = useState(1);
+  // Interactive RPH / PdPc Lab
+  const [labSubject, setLabSubject] = useState("sejarah");
+  const [labLevel, setLabLevel] = useState("spm");
 
-  // Projects & Skills filters
+  // Projects, Skills & Timeline
   const [projFilter, setProjFilter] = useState("all");
   const [activeProject, setActiveProject] = useState(null);
   const [skillDomain, setSkillDomain] = useState("all");
-  const [timelineTab, setTimelineTab] = useState("educator");
+  const [timelineTab, setTimelineTab] = useState("mengajar");
 
   // Contact form
   const [contactForm, setContactForm] = useState({
     name: "",
     email: "",
-    topic: "AI & Tech Corporate Workshop",
+    topic: "Jemputan Bengkel AI dalam PdPc",
     message: ""
   });
   const [submittedNote, setSubmittedNote] = useState(false);
-  const [toast, setToast] = useState("");
 
+  // Floating AI Assistant Chatbot
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatInput, setChatInput] = useState("");
+  const [chatMessages, setChatMessages] = useState([
+    {
+      sender: "bot",
+      text: "Salam sejahtera! Saya pembantu AI portfolio ini. Ingin tahu tentang PdPc Sejarah, Bahasa Melayu, atau projek EdTech Cikgu?"
+    }
+  ]);
+
+  const [toast, setToast] = useState("");
   const showToast = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(""), 3200);
   };
 
-  // Rotate hero role titles smoothly
   useEffect(() => {
     const id = setInterval(() => {
       setRoleIdx((prev) => (prev + 1) % PORTFOLIO_CONFIG.roles.length);
@@ -266,12 +287,12 @@ function App() {
     return () => clearInterval(id);
   }, []);
 
-  // Close modal on Escape
   useEffect(() => {
     const onEsc = (e) => {
       if (e.key === "Escape") {
         setActiveProject(null);
         setMobileMenu(false);
+        setChatOpen(false);
       }
     };
     window.addEventListener("keydown", onEsc);
@@ -280,7 +301,7 @@ function App() {
 
   const copyEmail = () => {
     navigator.clipboard?.writeText(PORTFOLIO_CONFIG.email);
-    showToast(`Email copied: ${PORTFOLIO_CONFIG.email}`);
+    showToast(`E-mel disalin: ${PORTFOLIO_CONFIG.email}`);
   };
 
   const scrollToSection = (id) => {
@@ -292,21 +313,32 @@ function App() {
   const handleContactSubmit = (e) => {
     e.preventDefault();
     if (!contactForm.name.trim() || !contactForm.email.trim() || !contactForm.message.trim()) {
-      return showToast("Please complete all required inquiry fields.");
+      return showToast("Sila lengkapkan semua ruangan borang.");
     }
     setSubmittedNote(true);
-    showToast("Inquiry recorded. Opening email client fallback or confirmation.");
+    showToast("Mesej jemputan/kolaborasi berjaya direkodkan!");
     setContactForm({
       name: "",
       email: "",
-      topic: "AI & Tech Corporate Workshop",
+      topic: "Jemputan Bengkel AI dalam PdPc",
       message: ""
     });
   };
 
-  const currentBlueprint = LESSON_BLUEPRINTS[labTopic];
-  const currentLevelPlan = currentBlueprint.levels[labLevel];
+  const handleSendChat = (textToSend) => {
+    const msg = (textToSend ?? chatInput).trim();
+    if (!msg) return;
+    const reply = generateBotReply(msg);
+    setChatMessages((prev) => [
+      ...prev,
+      { sender: "user", text: msg },
+      { sender: "bot", text: reply }
+    ]);
+    if (!textToSend) setChatInput("");
+  };
 
+  const currentBlueprint = RPH_BLUEPRINTS[labSubject];
+  const currentPlan = currentBlueprint.levels[labLevel];
   const filteredProjects = PROJECTS.filter(
     (p) => projFilter === "all" || p.category === projFilter
   );
@@ -318,27 +350,28 @@ function App() {
     <div className="pf-wrapper">
       {toast && <div className="pf-toast mono">{toast}</div>}
 
-      {/* STICKY NAVIGATION */}
+      {/* NAVIGASI */}
       <header className="pf-nav">
         <div className="pf-brand" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
           <div className="pf-brand-badge">
             <Brain size={20} />
           </div>
           <div>
-            <span className="mono" style={{ fontWeight: 800, fontSize: "0.95rem", letterSpacing: "0.5px" }}>
+            <span className="mono" style={{ fontWeight: 800, fontSize: "0.95rem" }}>
               {PORTFOLIO_CONFIG.brandShort}
             </span>
             <div style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>
-              Educator · Tech · AI
+              Sejarah · Bahasa Melayu · AI
             </div>
           </div>
         </div>
 
         <nav className="pf-nav-links mono">
-          <button className="pf-nav-link" onClick={() => scrollToSection("ai-lab")}>Pedagogy Lab</button>
-          <button className="pf-nav-link" onClick={() => scrollToSection("projects")}>Projects</button>
-          <button className="pf-nav-link" onClick={() => scrollToSection("experience")}>Experience</button>
-          <button className="pf-nav-link" onClick={() => scrollToSection("contact")}>Collaborate</button>
+          <button className="pf-nav-link" onClick={() => scrollToSection("pdpc-lab")}>Makmal RPH</button>
+          <button className="pf-nav-link" onClick={() => scrollToSection("projects")}>Inovasi</button>
+          <button className="pf-nav-link" onClick={() => scrollToSection("certs")}>Sijil</button>
+          <button className="pf-nav-link" onClick={() => scrollToSection("experience")}>Pengalaman</button>
+          <button className="pf-nav-link" onClick={() => scrollToSection("contact")}>Jemputan</button>
         </nav>
 
         <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
@@ -348,7 +381,7 @@ function App() {
           <button
             className="pf-mobile-btn"
             onClick={() => setMobileMenu(!mobileMenu)}
-            aria-label="Toggle Menu"
+            aria-label="Menu"
           >
             {mobileMenu ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -356,10 +389,11 @@ function App() {
 
         {mobileMenu && (
           <div className="pf-mobile-drawer mono">
-            <button className="pf-nav-link" onClick={() => scrollToSection("ai-lab")}>Pedagogy Lab</button>
-            <button className="pf-nav-link" onClick={() => scrollToSection("projects")}>Projects</button>
-            <button className="pf-nav-link" onClick={() => scrollToSection("experience")}>Experience</button>
-            <button className="pf-nav-link" onClick={() => scrollToSection("contact")}>Collaborate</button>
+            <button className="pf-nav-link" onClick={() => scrollToSection("pdpc-lab")}>Makmal RPH</button>
+            <button className="pf-nav-link" onClick={() => scrollToSection("projects")}>Inovasi</button>
+            <button className="pf-nav-link" onClick={() => scrollToSection("certs")}>Sijil</button>
+            <button className="pf-nav-link" onClick={() => scrollToSection("experience")}>Pengalaman</button>
+            <button className="pf-nav-link" onClick={() => scrollToSection("contact")}>Jemputan</button>
           </div>
         )}
       </header>
@@ -369,38 +403,33 @@ function App() {
         <div className="pf-hero-grid">
           <div>
             <div className="pf-eyebrow mono">
-              <Sparkles size={14} /> PROFESSIONAL EDUCATOR &amp; AI SYSTEMS ARCHITECT
+              <Sparkles size={14} /> {PORTFOLIO_CONFIG.titleBadge}
             </div>
             <h1 className="pf-hero-title">
-              Designing Intelligent Learning &amp;{" "}
-              <span className="pf-grad-text">Human-Centered AI</span> Systems.
+              Memperkasakan Pendidikan{" "}
+              <span className="pf-grad-text">Sejarah &amp; Bahasa Melayu</span> Melalui Tech &amp; AI.
             </h1>
             <div className="pf-role-rotator mono">
               <Terminal size={15} color="#06B6D4" />
-              <span>Active Focus: </span>
+              <span>Fokus Utama: </span>
               <strong>{PORTFOLIO_CONFIG.roles[roleIdx]}</strong>
             </div>
             <p className="pf-hero-desc">{PORTFOLIO_CONFIG.bio}</p>
 
             <div className="pf-hero-actions">
               <button className="pf-btn-primary mono" onClick={() => scrollToSection("projects")}>
-                Explore Case Studies <ArrowRight size={16} />
+                Terokai Inovasi PdPc <ArrowRight size={16} />
               </button>
-              <button className="pf-btn-ghost mono" onClick={() => scrollToSection("ai-lab")}>
-                <Play size={15} /> Try Interactive AI Lab
+              <button className="pf-btn-ghost mono" onClick={() => scrollToSection("pdpc-lab")}>
+                <Play size={15} /> Cuba Penjana RPH AI
               </button>
-              <a
-                href={PORTFOLIO_CONFIG.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="pf-btn-ghost mono"
-              >
-                <Github size={15} /> GitHub
-              </a>
+              <button className="pf-btn-ghost mono" onClick={() => setChatOpen(true)}>
+                <Bot size={15} /> Tanya Pembantu AI
+              </button>
             </div>
           </div>
 
-          {/* INTERACTIVE PROFILE TERMINAL CARD */}
+          {/* PROFIL TERMINAL GURU */}
           <div className="pf-hero-card">
             <div className="pf-terminal-head mono">
               <div className="pf-terminal-dots">
@@ -408,22 +437,22 @@ function App() {
                 <span style={{ background: "#F59E0B" }} />
                 <span style={{ background: "#10B981" }} />
               </div>
-              <span>educator_profile.json</span>
+              <span>profil_pendidik.json</span>
             </div>
             <div className="pf-terminal-body mono">
-              <div><span className="c-key">"name"</span>: <span className="c-str">"{PORTFOLIO_CONFIG.fullName}"</span>,</div>
-              <div><span className="c-key">"location"</span>: <span className="c-str">"{PORTFOLIO_CONFIG.location}"</span>,</div>
-              <div><span className="c-key">"pillars"</span>: [</div>
-              <div style={{ paddingLeft: "1rem" }}><span className="c-str">"Technical Pedagogy"</span>,</div>
-              <div style={{ paddingLeft: "1rem" }}><span className="c-str">"Full-Stack EdTech"</span>,</div>
-              <div style={{ paddingLeft: "1rem" }}><span className="c-str">"Applied Generative AI"</span></div>
+              <div><span className="c-key">"nama"</span>: <span className="c-str">"{PORTFOLIO_CONFIG.fullName}"</span>,</div>
+              <div><span className="c-key">"subjek_teras"</span>: [<span className="c-str">"Sejarah KSSM"</span>, <span className="c-str">"Bahasa Melayu"</span>],</div>
+              <div><span className="c-key">"kepakaran_digital"</span>: [</div>
+              <div style={{ paddingLeft: "1rem" }}><span className="c-str">"AI dalam Bilik Darjah"</span>,</div>
+              <div style={{ paddingLeft: "1rem" }}><span className="c-str">"Aplikasi Web PdPc"</span>,</div>
+              <div style={{ paddingLeft: "1rem" }}><span className="c-str">"Gamifikasi &amp; Analitik PBD"</span></div>
               <div>],</div>
-              <div><span className="c-key">"mission"</span>: <span className="c-acc">"Make complex AI &amp; software engineering intuitive, ethical, and practical."</span></div>
+              <div><span className="c-key">"falsafah"</span>: <span className="c-acc">"Menghidupkan jiwa sejarah dan keindahan bahasa melalui teknologi masa hadapan."</span></div>
             </div>
           </div>
         </div>
 
-        {/* IMPACT METRICS */}
+        {/* METRIK IMPAK */}
         <div className="pf-metrics-strip">
           {PORTFOLIO_CONFIG.metrics.map((m, i) => {
             const Icon = m.icon;
@@ -444,13 +473,13 @@ function App() {
         </div>
       </section>
 
-      {/* INTERACTIVE AI PEDAGOGY SIMULATOR */}
-      <section id="ai-lab" className="pf-section">
+      {/* MAKMAL INTERAKTIF RPH & PDPC AI */}
+      <section id="pdpc-lab" className="pf-section">
         <div className="pf-sec-head">
-          <span className="pf-sec-kicker mono">INTERACTIVE TEACHING SIMULATOR</span>
-          <h2 className="pf-sec-title">Live Curriculum &amp; AI Pedagogy Lab</h2>
+          <span className="pf-sec-kicker mono">SIMULASI PEDAGOGI INTERAKTIF</span>
+          <h2 className="pf-sec-title">Makmal RPH Digital &amp; Strategi PdPc AI</h2>
           <p className="pf-sec-sub">
-            Select a technical subject and target audience below to inspect how I adapt depth, lab tooling, and assessment rubrics in real time.
+            Pilih mata pelajaran dan kumpulan sasaran untuk melihat contoh pelan pengajaran interaktif yang saya laksanakan di bilik darjah dan bengkel guru.
           </p>
         </div>
 
@@ -458,45 +487,38 @@ function App() {
           <div className="pf-lab-controls">
             <div>
               <label className="mono" style={{ fontSize: "0.72rem", color: "var(--text-muted)", display: "block", marginBottom: "0.45rem" }}>
-                1. SELECT SUBJECT DOMAIN
+                1. PILIH MATA PELAJARAN
               </label>
               <div className="pf-pill-group mono">
-                {[
-                  { id: "ml", label: "Machine Learning" },
-                  { id: "llm", label: "Prompt & RAG AI" },
-                  { id: "fullstack", label: "Full-Stack Web" }
-                ].map((t) => (
-                  <button
-                    key={t.id}
-                    className={`pf-pill-btn ${labTopic === t.id ? "active" : ""}`}
-                    onClick={() => {
-                      setLabTopic(t.id);
-                      setLabGeneratedCount((c) => c + 1);
-                    }}
-                  >
-                    {t.label}
-                  </button>
-                ))}
+                <button
+                  className={`pf-pill-btn ${labSubject === "sejarah" ? "active" : ""}`}
+                  onClick={() => setLabSubject("sejarah")}
+                >
+                  <ScrollText size={14} /> Sejarah KSSM
+                </button>
+                <button
+                  className={`pf-pill-btn ${labSubject === "bm" ? "active" : ""}`}
+                  onClick={() => setLabSubject("bm")}
+                >
+                  <Feather size={14} /> Bahasa Melayu
+                </button>
               </div>
             </div>
 
             <div>
               <label className="mono" style={{ fontSize: "0.72rem", color: "var(--text-muted)", display: "block", marginBottom: "0.45rem" }}>
-                2. SELECT LEARNER AUDIENCE
+                2. PILIH SASARAN / TINGKATAN
               </label>
               <div className="pf-pill-group mono">
                 {[
-                  { id: "student", label: "Students / Beginners" },
-                  { id: "educator", label: "Educators / Faculty" },
-                  { id: "engineer", label: "Industry Engineers" }
+                  { id: "menengahRendah", label: "Menengah Rendah (T1–T3)" },
+                  { id: "spm", label: "Menengah Atas (SPM)" },
+                  { id: "guru", label: "Bengkel LDP Guru" }
                 ].map((lvl) => (
                   <button
                     key={lvl.id}
                     className={`pf-pill-btn ${labLevel === lvl.id ? "active" : ""}`}
-                    onClick={() => {
-                      setLabLevel(lvl.id);
-                      setLabGeneratedCount((c) => c + 1);
-                    }}
+                    onClick={() => setLabLevel(lvl.id)}
                   >
                     {lvl.label}
                   </button>
@@ -505,9 +527,9 @@ function App() {
             </div>
           </div>
 
-          <div className="pf-lab-output" key={`${labTopic}-${labLevel}-${labGeneratedCount}`}>
+          <div className="pf-lab-output" key={`${labSubject}-${labLevel}`}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem", marginBottom: "1rem" }}>
-              <h3 style={{ fontSize: "1.18rem", fontWeight: 800, display: "flex", alignItems: "center", gap: "0.5rem" }}>
+              <h3 style={{ fontSize: "1.15rem", fontWeight: 800, display: "flex", alignItems: "center", gap: "0.5rem" }}>
                 <BookOpen size={18} color="#818CF8" /> {currentBlueprint.title}
               </h3>
               <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
@@ -520,43 +542,43 @@ function App() {
             <div className="pf-lab-grid">
               <div className="pf-lab-box">
                 <span className="mono" style={{ color: "#818CF8", fontSize: "0.72rem", fontWeight: 700 }}>
-                  LEARNING OUTCOME
+                  OBJEKTIF PEMBELAJARAN
                 </span>
-                <p>{currentLevelPlan.outcome}</p>
+                <p>{currentPlan.objektif}</p>
               </div>
               <div className="pf-lab-box">
                 <span className="mono" style={{ color: "#06B6D4", fontSize: "0.72rem", fontWeight: 700 }}>
-                  HANDS-ON LAB DESIGN
+                  AKTIVITI PDPC &amp; AI
                 </span>
-                <p>{currentLevelPlan.lab}</p>
+                <p>{currentPlan.aktiviti}</p>
               </div>
               <div className="pf-lab-box">
                 <span className="mono" style={{ color: "#10B981", fontSize: "0.72rem", fontWeight: 700 }}>
-                  ASSESSMENT RUBRIC
+                  PENTAKSIRAN (PBD / RUBRIK)
                 </span>
-                <p>{currentLevelPlan.rubric}</p>
+                <p>{currentPlan.pentaksiran}</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* FILTERABLE PROJECTS SHOWCASE */}
+      {/* PAMERAN PROJEK INOVASI */}
       <section id="projects" className="pf-section">
         <div className="pf-sec-head">
-          <span className="pf-sec-kicker mono">SELECTED WORKS</span>
-          <h2 className="pf-sec-title">AI Systems, EdTech Platforms &amp; Curricula</h2>
+          <span className="pf-sec-kicker mono">HASIL KARYA &amp; INOVASI DIGITAL</span>
+          <h2 className="pf-sec-title">Projek EdTech, AI &amp; Modul Subjek</h2>
           <p className="pf-sec-sub">
-            Click any project card to inspect system architecture, measurable educational impact, and technology stack.
+            Klik mana-mana kad projek untuk meneliti impak di bilik darjah, seni bina sistem, dan teknologi yang digunakan.
           </p>
         </div>
 
         <div className="pf-filter-row mono">
           {[
-            { id: "all", label: "All Works (6)" },
-            { id: "ai", label: "AI Systems" },
-            { id: "edtech", label: "EdTech Platforms" },
-            { id: "curriculum", label: "Curriculum & Labs" }
+            { id: "all", label: "Semua Projek (6)" },
+            { id: "sejarah", label: "Inovasi Sejarah" },
+            { id: "bm", label: "Inovasi Bahasa Melayu" },
+            { id: "tech", label: "Platform & Latihan Guru" }
           ].map((f) => (
             <button
               key={f.id}
@@ -593,7 +615,7 @@ function App() {
                   ))}
                 </div>
                 <div className="pf-proj-foot mono">
-                  <span>Inspect Case Study</span>
+                  <span>Lihat Kajian Kes</span>
                   <ArrowRight size={14} />
                 </div>
               </div>
@@ -602,26 +624,52 @@ function App() {
         </div>
       </section>
 
-      {/* SKILLS MATRIX & EXPERIENCE TIMELINE */}
+      {/* GALERI SIJIL & PENGIKTIRAFAN */}
+      <section id="certs" className="pf-section">
+        <div className="pf-sec-head">
+          <span className="pf-sec-kicker mono">PENCAPAIAN &amp; PENTAULIAHAN</span>
+          <h2 className="pf-sec-title">Sijil Profesional, Anugerah &amp; Pembentangan</h2>
+        </div>
+
+        <div className="pf-certs-grid">
+          {CERTIFICATES.map((cert, i) => (
+            <div key={i} className="pf-cert-card">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.75rem" }}>
+                <span className="mono" style={{ fontSize: "0.72rem", color: "#06B6D4", fontWeight: 700 }}>
+                  {cert.year}
+                </span>
+                <span className="pf-tag mono" style={{ display: "inline-flex", alignItems: "center", gap: "0.3rem" }}>
+                  <ShieldCheck size={12} /> {cert.badge}
+                </span>
+              </div>
+              <h3 style={{ fontSize: "1rem", fontWeight: 800, lineHeight: 1.4, marginBottom: "0.4rem" }}>
+                {cert.title}
+              </h3>
+              <p style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>{cert.issuer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* KEMAHIRAN & GARIS MASA KERJAYA */}
       <section id="experience" className="pf-section">
         <div className="pf-sec-head">
-          <span className="pf-sec-kicker mono">CAPABILITIES &amp; TRACK RECORD</span>
-          <h2 className="pf-sec-title">Technical Proficiency &amp; Career Journey</h2>
+          <span className="pf-sec-kicker mono">KEPAKARAN &amp; REKOD PERKHIDMATAN</span>
+          <h2 className="pf-sec-title">Kompetensi Guru &amp; Pengalaman Teknologi</h2>
         </div>
 
         <div className="pf-skills-layout">
-          {/* SKILLS */}
           <div className="pf-skill-card">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem", marginBottom: "1rem" }}>
               <h3 style={{ fontSize: "1.05rem", fontWeight: 800, display: "flex", alignItems: "center", gap: "0.45rem" }}>
-                <Code2 size={18} color="#06B6D4" /> Core Competencies
+                <Code2 size={18} color="#06B6D4" /> Matriks Kemahiran
               </h3>
               <div className="pf-pill-group mono">
                 {[
-                  { id: "all", label: "All" },
+                  { id: "all", label: "Semua" },
+                  { id: "edu", label: "Pedagogi" },
                   { id: "ai", label: "AI" },
-                  { id: "tech", label: "Tech" },
-                  { id: "edu", label: "Pedagogy" }
+                  { id: "tech", label: "Tech" }
                 ].map((d) => (
                   <button
                     key={d.id}
@@ -650,27 +698,26 @@ function App() {
             </div>
           </div>
 
-          {/* TIMELINE */}
           <div className="pf-skill-card">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem", marginBottom: "1rem" }}>
               <h3 style={{ fontSize: "1.05rem", fontWeight: 800, display: "flex", alignItems: "center", gap: "0.45rem" }}>
-                <Briefcase size={18} color="#818CF8" /> Experience &amp; Credentials
+                <Briefcase size={18} color="#818CF8" /> Garis Masa Kerjaya
               </h3>
               <div className="pf-pill-group mono">
-                {[
-                  { id: "educator", label: "Educator" },
-                  { id: "engineering", label: "Engineering" },
-                  { id: "credentials", label: "Certs" }
-                ].map((t) => (
-                  <button
-                    key={t.id}
-                    className={`pf-pill-btn ${timelineTab === t.id ? "active" : ""}`}
-                    style={{ padding: "0.3rem 0.65rem", fontSize: "0.7rem" }}
-                    onClick={() => setTimelineTab(t.id)}
-                  >
-                    {t.label}
-                  </button>
-                ))}
+                <button
+                  className={`pf-pill-btn ${timelineTab === "mengajar" ? "active" : ""}`}
+                  style={{ padding: "0.3rem 0.65rem", fontSize: "0.7rem" }}
+                  onClick={() => setTimelineTab("mengajar")}
+                >
+                  Pengajaran
+                </button>
+                <button
+                  className={`pf-pill-btn ${timelineTab === "teknologi" ? "active" : ""}`}
+                  style={{ padding: "0.3rem 0.65rem", fontSize: "0.7rem" }}
+                  onClick={() => setTimelineTab("teknologi")}
+                >
+                  Tech &amp; AI
+                </button>
               </div>
             </div>
 
@@ -697,16 +744,16 @@ function App() {
         </div>
       </section>
 
-      {/* COLLABORATION & BOOKING SECTION */}
+      {/* BORANG JEMPUTAN & KOLABORASI */}
       <section id="contact" className="pf-section">
         <div className="pf-contact-grid">
           <div className="pf-contact-card">
-            <span className="pf-sec-kicker mono">INVITATIONS &amp; ADVISORY</span>
+            <span className="pf-sec-kicker mono">JEMPUTAN &amp; KOLABORASI</span>
             <h2 style={{ fontSize: "1.65rem", fontWeight: 800, marginTop: "0.35rem", marginBottom: "0.65rem" }}>
-              Let's Build or Teach Together
+              Mari Berkolaborasi dalam Pendidikan Digital
             </h2>
             <p style={{ fontSize: "0.88rem", color: "var(--text-muted)", lineHeight: 1.65, marginBottom: "1.25rem" }}>
-              Available for keynote talks, institutional AI curriculum design, faculty upskilling workshops, and custom EdTech architecture.
+              Terbuka untuk jemputan bengkel LDP guru, perkongsian teknik menjawab SPM Sejarah &amp; Bahasa Melayu, serta pembangunan bahan bantu mengajar berbantukan AI.
             </p>
 
             <div className="mono" style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
@@ -715,7 +762,7 @@ function App() {
                   <Mail size={15} color="#06B6D4" /> {PORTFOLIO_CONFIG.email}
                 </span>
                 <button className="pf-pill-btn" style={{ padding: "0.3rem 0.65rem", fontSize: "0.72rem" }} onClick={copyEmail}>
-                  <Copy size={12} /> Copy
+                  <Copy size={12} /> Salin
                 </button>
               </div>
 
@@ -734,12 +781,12 @@ function App() {
             {submittedNote ? (
               <div style={{ textAlign: "center", padding: "2rem 1rem" }}>
                 <CheckCircle2 size={42} color="#10B981" style={{ marginBottom: "0.75rem" }} />
-                <h3 style={{ fontSize: "1.15rem", fontWeight: 800 }}>Proposal Received</h3>
+                <h3 style={{ fontSize: "1.15rem", fontWeight: 800 }}>Mesej Diterima</h3>
                 <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", margin: "0.5rem 0 1.2rem" }}>
-                  Thank you for reaching out. Your inquiry has been logged for follow-up.
+                  Terima kasih kerana menghubungi saya. Maklum balas akan diberikan dalam kadar segera.
                 </p>
                 <button className="pf-btn-primary mono" onClick={() => setSubmittedNote(false)}>
-                  Send Another Message
+                  Hantar Mesej Baharu
                 </button>
               </div>
             ) : (
@@ -748,7 +795,7 @@ function App() {
                   <input
                     type="text"
                     className="pf-input mono"
-                    placeholder="Your Name"
+                    placeholder="Nama Anda"
                     value={contactForm.name}
                     onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
                     required
@@ -756,7 +803,7 @@ function App() {
                   <input
                     type="email"
                     className="pf-input mono"
-                    placeholder="Work / Academic Email"
+                    placeholder="E-mel Rasmi / Sekolah"
                     value={contactForm.email}
                     onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
                     required
@@ -767,21 +814,21 @@ function App() {
                   value={contactForm.topic}
                   onChange={(e) => setContactForm({ ...contactForm, topic: e.target.value })}
                 >
-                  <option value="AI & Tech Corporate Workshop">AI &amp; Tech Corporate Workshop</option>
-                  <option value="Curriculum & Syllabus Advisory">Curriculum &amp; Syllabus Advisory</option>
-                  <option value="EdTech Platform Engineering">EdTech Platform Engineering</option>
-                  <option value="Keynote Speaking / Panel">Keynote Speaking / Panel</option>
+                  <option value="Jemputan Bengkel AI dalam PdPc">Jemputan Bengkel AI dalam PdPc</option>
+                  <option value="Ceramah Teknik Menjawab Sejarah / BM SPM">Ceramah Teknik Menjawab Sejarah / BM SPM</option>
+                  <option value="Kolaborasi Pembangunan Aplikasi EdTech">Kolaborasi Pembangunan Aplikasi EdTech</option>
+                  <option value="Pertanyaan Umum">Pertanyaan Umum</option>
                 </select>
                 <textarea
                   rows="4"
                   className="pf-input mono"
-                  placeholder="Share your goals, timeline, or cohort size..."
+                  placeholder="Nyatakan tarikh cadangan, sekolah/institusi, atau tujuan jemputan..."
                   value={contactForm.message}
                   onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
                   required
                 />
                 <button type="submit" className="pf-btn-primary mono" style={{ justifyContent: "center" }}>
-                  <Send size={15} /> Dispatch Inquiry
+                  <Send size={15} /> Hantar Jemputan
                 </button>
               </form>
             )}
@@ -790,11 +837,11 @@ function App() {
       </section>
 
       <footer className="pf-footer mono">
-        <span>&copy; {new Date().getFullYear()} {PORTFOLIO_CONFIG.fullName} · Educator, Tech &amp; AI Portfolio</span>
-        <span>Built with React &amp; Precision Pedagogy</span>
+        <span>&copy; {new Date().getFullYear()} {PORTFOLIO_CONFIG.fullName} · Guru Sejarah, Bahasa Melayu &amp; Inovator AI</span>
+        <span>Dibina dengan React &amp; Pedagogi Digital</span>
       </footer>
 
-      {/* PROJECT CASE STUDY MODAL */}
+      {/* MODAL KAJIAN KES PROJEK */}
       {activeProject && (
         <div className="pf-modal-backdrop" onClick={() => setActiveProject(null)}>
           <div className="pf-modal" onClick={(e) => e.stopPropagation()}>
@@ -819,14 +866,14 @@ function App() {
 
             <div className="pf-lab-box" style={{ marginBottom: "0.8rem" }}>
               <span className="mono" style={{ color: "#10B981", fontSize: "0.72rem", fontWeight: 700 }}>
-                MEASURABLE IMPACT
+                IMPAK BILIK DARJAH
               </span>
               <p>{activeProject.impact}</p>
             </div>
 
             <div className="pf-lab-box" style={{ marginBottom: "1rem" }}>
               <span className="mono" style={{ color: "#06B6D4", fontSize: "0.72rem", fontWeight: 700 }}>
-                SYSTEM ARCHITECTURE
+                SENI BINA &amp; PENDEKATAN
               </span>
               <p>{activeProject.architecture}</p>
             </div>
@@ -839,13 +886,70 @@ function App() {
 
             <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
               <a href={activeProject.demoUrl} target="_blank" rel="noreferrer" className="pf-btn-primary mono">
-                <ExternalLink size={15} /> Live Preview
+                <ExternalLink size={15} /> Paparan Demo
               </a>
               <a href={activeProject.repoUrl} target="_blank" rel="noreferrer" className="pf-btn-ghost mono">
-                <Github size={15} /> Source Repository
+                <Github size={15} /> Kod Sumber
               </a>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* FLOATING AI PORTFOLIO ASSISTANT */}
+      <button
+        className="pf-chat-fab"
+        onClick={() => setChatOpen(!chatOpen)}
+        aria-label="Pembantu AI Portfolio"
+      >
+        {chatOpen ? <X size={22} /> : <MessageSquare size={22} />}
+      </button>
+
+      {chatOpen && (
+        <div className="pf-chat-box">
+          <div className="pf-chat-head mono">
+            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+              <Bot size={18} color="#06B6D4" />
+              <span>Pembantu AI Portfolio</span>
+            </div>
+            <button onClick={() => setChatOpen(false)} style={{ background: "none", border: "none", color: "#fff", cursor: "pointer" }}>
+              <X size={16} />
+            </button>
+          </div>
+
+          <div className="pf-chat-msgs">
+            {chatMessages.map((m, i) => (
+              <div key={i} className={`pf-chat-bubble ${m.sender === "user" ? "is-user" : "is-bot"}`}>
+                {m.text}
+              </div>
+            ))}
+          </div>
+
+          <div className="pf-chat-chips mono">
+            {["PdPc Sejarah AI?", "Inovasi Bahasa Melayu?", "Jemputan Bengkel?"].map((q, i) => (
+              <button key={i} className="pf-chat-chip" onClick={() => handleSendChat(q)}>
+                {q}
+              </button>
+            ))}
+          </div>
+
+          <form
+            className="pf-chat-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleSendChat();
+            }}
+          >
+            <input
+              type="text"
+              placeholder="Tulis soalan anda..."
+              value={chatInput}
+              onChange={(e) => setChatInput(e.target.value)}
+            />
+            <button type="submit" aria-label="Hantar">
+              <Send size={15} />
+            </button>
+          </form>
         </div>
       )}
     </div>
